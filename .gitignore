@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Secrets
+.env
+
+# Pipeline data (sources, transcripts, clips) — large and regenerable
+data/
+# A vault server run from this folder without VAULT_DATA_DIR keeps its videos and database here
+vault-data/
+
+# Test fixture media is fetched by `make fixture`
+tests/fixtures/*.mp4
+tests/fixtures/*.wav
+tests/fixtures/_cache/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Frontend (M3)
+web/node_modules/
+web/dist/
+
+# Downloaded model weights (`make face-model`)
+assets/models/

@@ -1,0 +1,68 @@
+[project]
+name = "clipforge"
+version = "0.1.0"
+description = "Long-form video -> vertical, captioned short-form clips (TikTok / Reels / Shorts)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "typer>=0.12",
+  "rich>=13.7",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "httpx>=0.27",
+  "yt-dlp[default]>=2025.11.12",  # [default] bundles yt-dlp-ejs (YouTube JS challenge solver)
+  "numpy>=1.26",
+  "scenedetect>=0.6.4",
+  "opencv-python-headless>=4.9",
+  # Apple Silicon transcription backend (Metal). On Linux/CUDA install the `server` extra instead.
+  "mlx-whisper>=0.4.1; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "fastapi>=0.165.2",
+  "uvicorn[standard]>=0.56.0",
+  "sqlalchemy>=2",
+  "python-multipart>=0.0.34",
+  "rq>=3.0.1",
+  "redis>=8.2.0",
+]
+
+[project.optional-dependencies]
+# GPU server / non-Apple machines: CTranslate2 Whisper with CUDA.
+server = ["faster-whisper>=1.1"]
+# Speaker diarization (needs a Hugging Face token with the pyannote model terms accepted).
+diarize = ["pyannote.audio>=3.3"]
+
+[project.scripts]
+clipforge = "clipforge.cli:app"
+
+[dependency-groups]
+dev = [
+    "fakeredis>=2.41.0",
+    "pytest>=8.2",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clipforge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not e2e and not slow'"
+markers = [
+  "e2e: full pipeline on the Creative Commons fixture (needs ffmpeg + fixture)",
+  "slow: downloads/runs a real Whisper model",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/clipforge/api.py" = ["B008"]  # File()/Form() defaults are how FastAPI declares inputs

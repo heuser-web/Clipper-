@@ -1,0 +1,24 @@
+# Render Blueprint for the shared vault (docs/VAULT.md).
+# In Render: New > Blueprint > pick this repository > Apply. Only the vault runs on Render;
+# everyone still makes clips on their own computer, with their own AI key.
+services:
+  - type: web
+    name: clipforge-vault
+    runtime: python
+    plan: 0.5c-512mb # the smallest paid plan (formerly "starter"); a disk needs a paid plan
+    buildCommand: pip install -r deploy/vault/requirements.txt
+    startCommand: uvicorn --app-dir src clipforge.vault.server:create_app_from_env --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    disk:
+      name: vault-data
+      mountPath: /opt/data # videos and the database live here and survive deploys
+      sizeGB: 10 # about 400 clips; can be raised later, never lowered
+    envVars:
+      - key: VAULT_OWNER_KEY # your key: Render makes a random one; find it under Environment
+        generateValue: true
+      - key: VAULT_OWNER_NAME # your name, as your team sees it (Render asks once)
+        sync: false
+      - key: VAULT_DATA_DIR
+        value: /opt/data
+      - key: FORWARDED_ALLOW_IPS # trust Render's proxy, so sign-in cookies are marked https-only
+        value: "*"

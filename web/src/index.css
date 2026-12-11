@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Design tokens. Dark, near-black surfaces; amber is the brand and the one call-to-action
+   colour; emerald = good/approved, rose = blocking/rejected, sky = information. */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --color-canvas: #08080b;
+  --color-surface: #101015;
+  --color-raised: #16161d;
+  --color-line: #26262f;
+  --color-line-strong: #34343f;
+  --color-accent: #fbbf24;
+  --color-accent-strong: #f59e0b;
+  --color-accent-ink: #1a1203;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas text-zinc-100 antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line-strong bg-raised px-3 py-2 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-accent;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-zinc-400;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-raised px-3 py-1.5 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:bg-zinc-800 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-colors hover:bg-amber-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-good {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-700/70 bg-emerald-950/40 px-3 py-1.5 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-900/50 disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-bad {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-rose-800/70 bg-rose-950/30 px-3 py-1.5 text-sm font-semibold text-rose-300 transition-colors hover:bg-rose-900/40 disabled:pointer-events-none disabled:opacity-40;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line-strong px-2 py-0.5 text-xs text-zinc-300;
+  }
+  .seg {
+    @apply inline-flex rounded-lg border border-line bg-surface p-0.5;
+  }
+  .seg > button {
+    @apply rounded-md px-3 py-1 text-sm text-zinc-400 transition-colors hover:text-zinc-100;
+  }
+  .seg > button[aria-selected="true"] {
+    @apply bg-raised text-zinc-50 shadow-sm ring-1 ring-line-strong;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-wider text-zinc-400 uppercase;
+  }
+}

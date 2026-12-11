@@ -1,0 +1,6 @@
+# The shared vault server only (not ClipForge itself): FastAPI and the Python standard library.
+# Same versions ClipForge is tested with (uv.lock).
+fastapi==0.165.2
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn[standard]==0.56.0
